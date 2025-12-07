@@ -1450,8 +1450,13 @@ static void WavesBackgroundAnim(TitleScreen *titleScreen)
             *pointer++ = 0;
 
             // * DISPLAY_WIDTH
+#ifndef PORTABLE
             temp = (titleScreen->wavesTransformY[i - titleScreen->wavesTopOffset] * 0xF000) >> 8;
             temp = (0xF000 - (temp)) >> 1;
+#else
+            temp = (titleScreen->wavesTransformY[i - titleScreen->wavesTopOffset] * ((u16)DISPLAY_WIDTH << 8)) >> 8;
+            temp = (((u16)DISPLAY_WIDTH << 8) - (temp)) >> 1;
+#endif
             temp = ((temp)*r3) >> 8;
 
             if (temp > 0x7FFFFFF) {

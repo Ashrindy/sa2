@@ -28,7 +28,7 @@ struct CreditsEndCutScene {
     u8 sequence;
     u8 unk15E;
     u8 sonicAnimFrame;
-    u8 unk160;
+    u8 logoLanguage;
     bool8 hasAllEmeralds;
     s16 unk162;
     u32 delayFrames;
@@ -112,11 +112,11 @@ void CreateCreditsEndCutScene(u8 creditsVariant)
     scene->unk15E = 0;
     scene->sonicAnimFrame = 0;
     scene->congratsAnimFrame = 0x1E;
-    scene->unk160 = 0;
+    scene->logoLanguage = 0;
     scene->hasAllEmeralds = FALSE;
     scene->unk162 = -1;
     if (gLoadedSaveGame->language != LANG_JAPANESE) {
-        scene->unk160 = 1;
+        scene->logoLanguage = 1;
     }
 
     for (i = 0; i < 2; i++) {
@@ -258,7 +258,7 @@ void CreateCreditsEndCutScene(u8 creditsVariant)
         background->layoutVram = (void *)BG_SCREEN_ADDR(20);
         background->unk18 = 0;
         background->unk1A = 0;
-        background->tilemapId = sTilemapsCreditsEndSlides[scene->unk160];
+        background->tilemapId = sTilemapsCreditsEndSlides[scene->logoLanguage];
         background->unk1E = 0;
         background->unk20 = 0;
         background->unk22 = 0;
