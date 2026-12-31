@@ -2,6 +2,9 @@
 Thumbs.db
 ehthumbs.db
 
+# RAD Debugger files
+*.rdi
+
 # Visual Studio folder
 .vs
 *.pdb
@@ -67,7 +70,8 @@ Temporary Items
 *.dump
 build
 tools/agbcc
-**/sound/songs/midi/*.s
+# **/sound/*/songs/midi/*.s
+**/songs/midi/*.s
 **/ctx.c
 **/ctx.h
 reports
@@ -81,10 +85,16 @@ reports
 *.8bpp
 libagbsyscall/*.s
 
-!data/maps/*/*/tilemaps/*/*.bin
+!data/*/maps/*/*/tilemaps/*/*.bin
 *.exe
 *.dll
 *.sdl
+*.iso
+
+# PSP build outputs
+EBOOT.PBP
+PARAM.SFO
+sa2_debug.log
 
 # third party deps
 /ext
